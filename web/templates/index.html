@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYPD Procurement Tracker - Live Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>NYPD Procurement Tracker</h1>
+                <p class="subtitle">Real-time M/WBE Small Purchases Monitoring</p>
+            </div>
+            <div class="header-actions">
+                <button id="checkNowBtn" class="btn btn-primary">Check Now</button>
+                <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+            </div>
+        </header>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Opportunities</div>
+                    <div class="stat-value" id="totalOpportunities">--</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏭</div>
+                <div class="stat-content">
+                    <div class="stat-label">Industries</div>
+                    <div class="stat-value" id="totalIndustries">--</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🆕</div>
+                <div class="stat-content">
+                    <div class="stat-label">Recent New</div>
+                    <div class="stat-value" id="recentNew">--</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🕒</div>
+                <div class="stat-content">
+                    <div class="stat-label">Last Updated</div>
+                    <div class="stat-value small" id="lastUpdated">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Industry Breakdown Chart -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h2>Industry Breakdown</h2>
+                </div>
+                <div class="card-body">
+                    <canvas id="industryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Changes -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Changes</h2>
+                </div>
+                <div class="card-body">
+                    <div id="recentChanges" class="changes-list">
+                        <div class="loading">Loading change history...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Opportunities Table -->
+        <div class="card table-card">
+            <div class="card-header">
+                <h2>Current Opportunities</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search opportunities...">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table id="opportunitiesTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Industry</th>
+                                <th>Description</th>
+                                <th>Date Scraped</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opportunitiesBody">
+                            <tr>
+                                <td colspan="4" class="loading">Loading opportunities...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p><strong>Contact:</strong> mwbe@nypd.org | <strong>Max Award:</strong> $1,500,000</p>
+                <p><a href="https://www.nyc.gov/site/nypd/about/about-nypd/mwbe-small-purchases.page" target="_blank">View Official NYPD Page</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications"></div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
