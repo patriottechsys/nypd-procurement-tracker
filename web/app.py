@@ -156,8 +156,8 @@ if __name__ == '__main__':
     print("NYPD Procurement Tracker - Web Dashboard")
     print("=" * 70)
     print("Starting server...")
-    print("Dashboard will be available at: http://localhost:5001")
+    print("Dashboard will be available at: http://localhost:9788")
     print("Press Ctrl+C to stop")
     print("=" * 70)
 
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    app.run(debug=True, host='0.0.0.0', port=9788)
